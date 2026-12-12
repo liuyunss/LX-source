@@ -20,7 +20,7 @@
 **聚合源（推荐 · 四源合一 · 五平台）**
 
 ```text
-https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/lx-aggregate.js
+https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/juhe.js
 ```
 
 **Fish 源（五平台 · 酷我系 + QQ 官方 CDN）**
@@ -67,14 +67,14 @@ https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/sixyin-v1.2.1.js
 > 未列出的源同理：把主地址中的域名换成 `testingcf.jsdelivr.net` 或 `gh-proxy.com/https://raw.githubusercontent.com` 前缀即可。
 
 <details>
-<summary><b>聚合源 lx-aggregate.js</b></summary>
+<summary><b>聚合源 juhe.js</b></summary>
 
 ```text
-https://testingcf.jsdelivr.net/gh/liuyunss/LX-source@master/lx-aggregate.js
+https://testingcf.jsdelivr.net/gh/liuyunss/LX-source@master/juhe.js
 ```
 
 ```text
-https://gh-proxy.com/https://raw.githubusercontent.com/liuyunss/LX-source/master/lx-aggregate.js
+https://gh-proxy.com/https://raw.githubusercontent.com/liuyunss/LX-source/master/juhe.js
 ```
 
 </details>
