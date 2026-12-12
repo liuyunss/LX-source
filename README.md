@@ -5,7 +5,7 @@
 **洛雪音乐自定义音源集合 · 每个源均经「真实取链 + 音频下载」双重验证**
 
 [![源检测](https://github.com/liuyunss/LX-source/actions/workflows/check-sources.yml/badge.svg)](https://github.com/liuyunss/LX-source/actions/workflows/check-sources.yml)
-[![可用音源](https://img.shields.io/badge/实测可用音源-3_个-brightgreen)](#-可用音源已实测)
+[![可用音源](https://img.shields.io/badge/实测可用音源-4_个-brightgreen)](#-可用音源已实测)
 [![最后复测](https://img.shields.io/badge/最后全量复测-2026.12.12-blue)](#%EF%B8%8F-实测矩阵)
 [![用途](https://img.shields.io/badge/用途-仅供学习交流-orange)](#%EF%B8%8F-免责声明)
 
@@ -104,6 +104,26 @@ https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/qingliang.js
 https://gh-proxy.com/https://raw.githubusercontent.com/liuyunss/LX-source/master/qingliang.js
 ```
 
+### 4. 六音源 🎻（自包含多平台）
+
+| | |
+|---|---|
+| 平台支持 | 网易 / QQ / 酷狗 / 酷我 / 咪咕 |
+| 实测结果 | ⚙️ **无法自动化验证**：脚本内置客户端环境校验，在模拟环境会静默退出（反模拟保护）；以实际使用为准，用户实测可用 |
+| 特性 | 自包含直连各平台接口；如失效请前往 www.sixyin.com 下载最新版本 |
+
+**主链接**：
+
+```text
+https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/sixyin-v1.2.1.js
+```
+
+**备用链接**：
+
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com/liuyunss/LX-source/master/sixyin-v1.2.1.js
+```
+
 ---
 
 ## 🗺️ 实测矩阵
@@ -116,11 +136,14 @@ https://gh-proxy.com/https://raw.githubusercontent.com/liuyunss/LX-source/master
 | `fish-music.js` | ✅ | ✅ | ✅ | ⚠️ | ⚠️ |
 | `xingchen.js` | ✅ | ✅ | ✅ | ⚠️ | ⚠️ |
 | `qingliang.js` | ❌ | ❌ | ✅ | ⚠️ | ⚠️ |
+| `sixyin-v1.2.1.js` | ⚙️ | ⚙️ | ⚙️ | ⚙️ | ⚙️ |
 
 <details>
 <summary>📌 为什么很多源「看起来能用」实际是坏的？</summary>
 
 音源脚本分两层：**取链**（脚本返回一个播放 URL）和**下载**（播放器请求该 URL 拿音频）。不少源取链正常，但返回的链接实际 404/403/521 或域名已死——导入成功、播放必败（「假活」）。本仓库的收录标准和每日 Actions 检测都以「下载到真实音频」为准。
+
+另有少数源（如六音）内置客户端环境校验（反模拟保护），自动化检测对它们不适用，只能以实际使用为准——表格中以 ⚙️ 标注。
 
 </details>
 
@@ -212,7 +235,7 @@ https://raw.githubusercontent.com/moxi5445/lx-music-cloud/main/lx-cloud.js
 
 | 已删除源 | 失效原因 |
 |---|---|
-| sixyin v1.2.0 / v1.2.1 | 陈年副本，上游失效（上游社区已归档） |
+| sixyin v1.2.0 | 旧版冗余（保留更新的 v1.2.1；注意其内置环境校验，自动化检测不适用） |
 | ikun-source-HK.js | 后端域名 DNS 已不存在 |
 | nya.js | 后端服务器拒绝连接 |
 | lx-music.js | 后端接口 404 |

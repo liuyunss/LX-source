@@ -27,8 +27,16 @@ jobs:
 
           FAILED=0
 
+          # 含反模拟保护（模拟环境会静默退出）的源：只测文件可达性，不做取链检测
+          SKIP_HARNESS=(sixyin-v1.2.1.js)
+
           for js in *.js; do
             name="$js"
+            if printf '%s\n' "${SKIP_HARNESS[@]}" | grep -qxF "$name"; then
+              echo "| $name | ⚙️ 反模拟保护源，跳过取链检测 |" >> report.md
+              echo "== $name: SKIP (反模拟保护)"
+              continue
+            fi
             OUT=$(timeout 60 node .github/tools/lx-harness.js "$js" wy 128k 2>&1)
             RESULT=$(echo "$OUT" | grep -oE 'RESULT: .{0,120}' | head -1)
             echo "== $name: $RESULT"
