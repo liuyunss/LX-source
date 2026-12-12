@@ -5,6 +5,10 @@ on:
     - cron: '0 2 * * *'  # 每天 UTC 2:00 (北京时间 10:00)
   workflow_dispatch:  # 允许手动触发
 
+permissions:
+  contents: write
+  issues: write
+
 jobs:
   check-sources:
     runs-on: ubuntu-latest
@@ -12,78 +16,22 @@ jobs:
       - name: 检出仓库
         uses: actions/checkout@v4
 
-      - name: 真实取链检测本仓库音源
+      - name: 真实取链检测并更新 README 状态表
         id: check
         run: |
-          echo "开始真实取链检测（模拟 LX Music 环境实际获取播放链接）..."
-          echo "" > report.md
-          echo "## 源检测报告" >> report.md
-          echo "检测时间: $(date '+%Y-%m-%d %H:%M:%S UTC')" >> report.md
-          echo "" >> report.md
-          echo "检测方式: 模拟 LX Music 播放器环境执行源脚本，真实请求播放链接（网易《晴天》128k）" >> report.md
-          echo "" >> report.md
-          echo "| 源 | 状态 |" >> report.md
-          echo "|---|------|" >> report.md
+          node .github/tools/update-status.js
 
-          FAILED=0
-
-          # 含反模拟保护（模拟环境会静默退出）的源：只测文件可达性，不做取链检测
-          SKIP_HARNESS=(sixyin-v1.2.1.js)
-
-          for js in *.js; do
-            name="$js"
-            if printf '%s\n' "${SKIP_HARNESS[@]}" | grep -qxF "$name"; then
-              echo "| $name | ⚙️ 反模拟保护源，跳过取链检测 |" >> report.md
-              echo "== $name: SKIP (反模拟保护)"
-              continue
-            fi
-            OUT=$(timeout 60 node .github/tools/lx-harness.js "$js" wy 128k 2>&1)
-            RESULT=$(echo "$OUT" | grep -oE 'RESULT: .{0,120}' | head -1)
-            echo "== $name: $RESULT"
-            if echo "$RESULT" | grep -q 'RESULT: OK'; then
-              echo "| $name | ✅ 取链成功 |" >> report.md
-            else
-              echo "| $name | ❌ ${RESULT:-无输出/超时} |" >> report.md
-              FAILED=$((FAILED + 1))
-            fi
-          done
-
-          # 第三方源链接可达性（仅检测文件可拉取，真实可用性以各自仓库探测为准）
-          THIRD_SOURCES=(
-            "https://raw.githubusercontent.com/moxi5445/lx-music-cloud/main/lx-cloud.js|落雪云更新源"
-            "https://raw.githubusercontent.com/pdone/lx-music-source/main/fish/latest.js|Pdone-Fish"
-            "https://raw.githubusercontent.com/pdone/lx-music-source/main/changqing/latest.js|Pdone-ChangQing"
-            "https://raw.githubusercontent.com/pdone/lx-music-source/main/huanyin/latest.js|Pdone-HuanYin"
-          )
-
-          echo "" >> report.md
-          echo "### 第三方源文件可达性" >> report.md
-          echo "" >> report.md
-          echo "| 源 | 状态 |" >> report.md
-          echo "|---|------|" >> report.md
-
-          for entry in "${THIRD_SOURCES[@]}"; do
-            IFS='|' read -r url name <<< "$entry"
-            CODE=$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout 10 --max-time 20 "$url")
-            if [ "$CODE" = "200" ]; then
-              echo "| $name | ✅ 可拉取 |" >> report.md
-            else
-              echo "| $name | ⚠️ HTTP $CODE |" >> report.md
-            fi
-          done
-
-          echo "" >> report.md
-          if [ "$FAILED" -gt 0 ]; then
-            echo "⚠️ **有 $FAILED 个本仓库源真实取链失败，需要处理！**" >> report.md
-            echo "has_issue=true" >> $GITHUB_OUTPUT
+      - name: 提交状态到 README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet; then
+            echo "状态无变化，跳过提交"
           else
-            echo "✅ 所有本仓库源均可正常取到播放链接。" >> report.md
-            echo "has_issue=false" >> $GITHUB_OUTPUT
+            git add README.md
+            git commit -m "chore: 自动更新源检测状态 ($(date -u '+%Y-%m-%d %H:%M UTC'))"
+            git push
           fi
-
-          echo "" >> report.md
-          echo "---" >> report.md
-          echo "_此报告由 GitHub Actions 自动生成_" >> report.md
 
       - name: 创建 Issue 提醒
         if: steps.check.outputs.has_issue == 'true'
@@ -91,11 +39,13 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const report = fs.readFileSync('report.md', 'utf8');
+            const md = fs.readFileSync('README.md', 'utf8');
+            const m = md.match(/<!-- SOURCE_STATUS:START -->[\s\S]*?<!-- SOURCE_STATUS:END -->/);
+            const table = m ? m[0].replace(/<!-- SOURCE_STATUS:(START|END) -->/g, '') : '见 README';
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
               title: `⚠️ 源取链异常 - ${new Date().toISOString().split('T')[0]}`,
-              body: report,
+              body: table,
               labels: ['source-check']
             });

@@ -61,6 +61,26 @@ https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/sixyin-v1.2.1.js
 
 ---
 
+### 📋 源状态（每日自动检测）
+
+<!-- SOURCE_STATUS:START -->
+> 每日自动检测（模拟 LX Music 环境真实取链，网易云/QQ/酷狗三平台），由 GitHub Actions 更新。
+
+| 源 | 网易 | QQ | 酷狗 | 状态 |
+|---|:---:|:---:|:---:|---|
+| `dialen.js` | ✅ | ✅ | ✅ | ✅ 可用 |
+| `fish-music.js` | ✅ | ✅ | ✅ | ✅ 可用 |
+| `juhe.js` | ✅ | ❌ | ✅ | ✅ 可用 |
+| `kh.js` | ✅ | ❌ | ✅ | ✅ 可用 |
+| `qingliang.js` | ❌ | ✅ | ✅ | ✅ 可用 |
+| `xingchen.js` | ✅ | ✅ | ✅ | ✅ 可用 |
+| `sixyin-v1.2.1.js` | ⚙️ | ⚙️ | ⚙️ | ⚙️ 反模拟保护，自动化检测不适用 |
+
+_最近检测：2026-12-12 12:36 北京时间_
+<!-- SOURCE_STATUS:END -->
+
+---
+
 ### 📦 备用地址
 
 > 主地址拉取失败时，展开换用以下地址（任选其一，点击右上角按钮复制）。
