@@ -5,7 +5,7 @@
 **洛雪音乐自定义音源集合 · 每个源均经「真实取链 + 音频下载」双重验证**
 
 [![源检测](https://github.com/liuyunss/LX-source/actions/workflows/check-sources.yml/badge.svg)](https://github.com/liuyunss/LX-source/actions/workflows/check-sources.yml)
-[![可用音源](https://img.shields.io/badge/实测可用音源-4_个-brightgreen)](#-可用音源已实测)
+[![可用音源](https://img.shields.io/badge/实测可用音源-6_个+1_聚合-brightgreen)](#-可用音源已实测)
 [![最后复测](https://img.shields.io/badge/最后全量复测-2026.12.12-blue)](#%EF%B8%8F-实测矩阵)
 [![用途](https://img.shields.io/badge/用途-仅供学习交流-orange)](#%EF%B8%8F-免责声明)
 
@@ -44,7 +44,30 @@ https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/fish-music.js
 
 ## 🎵 可用音源（已实测）
 
-### 1. Fish 源 🐟（全能首选）
+### ⭐ LX-Aggregate 聚合源（推荐首选）
+
+| | |
+|---|---|
+| 平台支持 | 网易 / QQ / 酷狗 / 酷我 / 咪咕（五平台） |
+| 实测结果 | 网易 ✅ QQ ✅ 酷狗 ✅（三平台真音频验证，平均响应 300ms） |
+| 组成 | 四源合一：fish（五平台）+ 星尘（多路竞速）+ 轻量（酷狗官方 CDN）+ K×H（网易高音质） |
+| 特性 | 同平台**并发竞速**，任一子源成功即返回；子源加载失败自动跳过；适合「一个链接解决全部平台」 |
+
+**主链接**：
+
+```text
+https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/lx-aggregate.js
+```
+
+**备用链接**：
+
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com/liuyunss/LX-source/master/lx-aggregate.js
+```
+
+> 单文件约 790KB（内嵌四个子源），导入略慢属正常。构建脚本见 [build-aggregate.js](build-aggregate.js)，子源全部经过真实取链 + 音频下载双重验证后才内嵌。
+
+### Fish 源 🐟（全能首选）
 
 | | |
 |---|---|
@@ -64,7 +87,7 @@ https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/fish-music.js
 https://gh-proxy.com/https://raw.githubusercontent.com/liuyunss/LX-source/master/fish-music.js
 ```
 
-### 2. 星尘源 ✨（多路竞速）
+### 星尘源 ✨（多路竞速）
 
 | | |
 |---|---|
@@ -84,7 +107,48 @@ https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/xingchen.js
 https://gh-proxy.com/https://raw.githubusercontent.com/liuyunss/LX-source/master/xingchen.js
 ```
 
-### 3. 轻量源 🪶（酷狗专用）
+### K×H 源 🎯（网易高音质）
+
+| | |
+|---|---|
+| 平台支持 | 网易 / QQ / 酷我 / 酷狗 / 咪咕 |
+| 实测结果 | 网易 ✅（真音频，竞速 7 个 API 约 220ms）；QQ 通道上游大面积失效（以网易为主力） |
+| 特性 | 多 API 并行竞速；支持 hires / master / atmos 等高音质；网易走「搜免费可播版本」策略（个别歌曲可能返回翻唱/平替版本）；酷狗高音质需自配 apikey |
+
+**主链接**：
+
+```text
+https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/kh.js
+```
+
+**备用链接**：
+
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com/liuyunss/LX-source/master/kh.js
+```
+
+### Dialen 源 🔄（每日自动更新）
+
+| | |
+|---|---|
+| 平台支持 | 酷我 / 酷狗 / QQ / 网易 / 咪咕 |
+| 实测结果 | 网易 ✅（真音频验证通过） |
+| 来源 | [dialen2/lx-music-source](https://github.com/dialen2/lx-music-source)，每天自动复测全部线路并更新 |
+| 特性 | 每条播放链接交付前先验真（状态/类型/大小对时长），拒绝占位与试听片段 |
+
+**主链接**：
+
+```text
+https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/dialen.js
+```
+
+**备用链接**（想每天拿到最新版，推荐直接用上游仓库）：
+
+```text
+https://gh-proxy.com/https://raw.githubusercontent.com/dialen2/lx-music-source/main/lx-source.js
+```
+
+### 轻量源 🪶（酷狗专用）
 
 | | |
 |---|---|
@@ -104,7 +168,7 @@ https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/qingliang.js
 https://gh-proxy.com/https://raw.githubusercontent.com/liuyunss/LX-source/master/qingliang.js
 ```
 
-### 4. 六音源 🎻（自包含多平台）
+### 六音源 🎻（自包含多平台）
 
 | | |
 |---|---|
@@ -133,8 +197,11 @@ https://gh-proxy.com/https://raw.githubusercontent.com/liuyunss/LX-source/master
 
 | 源 | 网易 | QQ | 酷狗 | 酷我 | 咪咕 |
 |---|:---:|:---:|:---:|:---:|:---:|
+| `lx-aggregate.js`（聚合） | ✅ | ✅ | ✅ | ⚠️ | ⚠️ |
 | `fish-music.js` | ✅ | ✅ | ✅ | ⚠️ | ⚠️ |
 | `xingchen.js` | ✅ | ✅ | ✅ | ⚠️ | ⚠️ |
+| `kh.js` | ✅ | ❌ | ⚠️ | ⚠️ | ⚠️ |
+| `dialen.js` | ✅ | ⚠️ | ⚠️ | ⚠️ | ⚠️ |
 | `qingliang.js` | ❌ | ❌ | ✅ | ⚠️ | ⚠️ |
 | `sixyin-v1.2.1.js` | ⚙️ | ⚙️ | ⚙️ | ⚙️ | ⚙️ |
 
@@ -245,7 +312,9 @@ https://raw.githubusercontent.com/moxi5445/lx-music-cloud/main/lx-cloud.js
 
 **二、「假活」源（未收录）**——脚本取链正常返回 URL，但链接实际无法下载（404/403/521/域名死亡），导入成功、播放必失败：changqing、qdy（潜道云）、音乐下载器 v6、huanyin 等。
 
-**三、部分平台失效（按实测矩阵收录）**——如轻量源仅酷狗可用；西瓜聚合、星海等聚合源的上游大面积失效。
+**三、部分平台失效（按实测矩阵收录）**——如轻量源仅酷狗可用；K×H 仅网易可用；西瓜聚合、星海等聚合源的上游大面积失效。
+
+**四、上游新版排查结论（2026-12-12）**——对各旧源的上游逐一排查新版：sixyin v1.2.1 即终版（官网已无 DNS 记录，但脚本在 LX 环境仍可用，已恢复收录）；ikun（api.ikunshare.com / lxsongapi.ikunshare.link）、sukimon（api.v2.sukimon.me）、tempmusics（*.tempmusics.tk）上游项目均确认死亡无新版；88.lxmusic.中国 服务器在线但取歌路由已下线。
 
 </details>
 
