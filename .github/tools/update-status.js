@@ -17,10 +17,10 @@ const PLATFORMS = [
   { key: 'tx', label: 'QQ' },
   { key: 'kg', label: '酷狗' },
 ]
-// 非音源或无法自动化检测的文件: 显示固定标记并跳过取链
+// 非音源或无法自动化检测的文件: 值为 null 表示不进状态表
 const SKIP = {
-  'sixyin-v1.2.1.js': { mark: '⚙️', note: '反模拟保护，自动化检测不适用' },
-  'build-aggregate.js': null, // 构建脚本，不进表
+  'sixyin-v1.2.1.js': null, // 反模拟保护，无法自动化检测，不展示
+  'build-aggregate.js': null, // 构建脚本
 }
 
 function beijingNow() {
