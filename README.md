@@ -71,11 +71,11 @@ https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/sixyin-v1.2.1.js
 | `dialen.js` | ✅ | ✅ | ✅ | ✅ 可用 |
 | `fish-music.js` | ✅ | ✅ | ❌ | ✅ 可用 |
 | `juhe.js` | ✅ | ✅ | ✅ | ✅ 可用 |
-| `kh.js` | ❌ | ❌ | ✅ | ✅ 可用 |
+| `kh.js` | ✅ | ❌ | ✅ | ✅ 可用 |
 | `qingliang.js` | ❌ | ❌ | ✅ | ✅ 可用 |
 | `xingchen.js` | ✅ | ✅ | ❌ | ✅ 可用 |
 
-_最近检测：2026-12-17 16:00 北京时间_
+_最近检测：2026-12-18 15:40 北京时间_
 <!-- SOURCE_STATUS:END -->
 
 ---
