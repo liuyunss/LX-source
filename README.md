@@ -68,14 +68,14 @@ https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/sixyin-v1.2.1.js
 
 | 源 | 网易 | QQ | 酷狗 | 状态 |
 |---|:---:|:---:|:---:|---|
-| `dialen.js` | ✅ | ✅ | ✅ | ✅ 可用 |
-| `fish-music.js` | ✅ | ✅ | ❌ | ✅ 可用 |
+| `dialen.js` | ❌ | ✅ | ✅ | ✅ 可用 |
+| `fish-music.js` | ❌ | ✅ | ❌ | ✅ 可用 |
 | `juhe.js` | ✅ | ✅ | ✅ | ✅ 可用 |
 | `kh.js` | ✅ | ❌ | ✅ | ✅ 可用 |
 | `qingliang.js` | ❌ | ❌ | ✅ | ✅ 可用 |
-| `xingchen.js` | ✅ | ✅ | ❌ | ✅ 可用 |
+| `xingchen.js` | ❌ | ✅ | ❌ | ✅ 可用 |
 
-_最近检测：2026-12-20 15:31 北京时间_
+_最近检测：2026-12-21 16:19 北京时间_
 <!-- SOURCE_STATUS:END -->
 
 ---
