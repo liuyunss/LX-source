@@ -75,7 +75,7 @@ https://gcore.jsdelivr.net/gh/liuyunss/LX-source@master/sixyin-v1.2.1.js
 | `qingliang.js` | ❌ | ❌ | ✅ | ✅ 可用 |
 | `xingchen.js` | ❌ | ✅ | ✅ | ✅ 可用 |
 
-_最近检测：2027-01-01 17:11 北京时间_
+_最近检测：2027-01-02 16:45 北京时间_
 <!-- SOURCE_STATUS:END -->
 
 ---
